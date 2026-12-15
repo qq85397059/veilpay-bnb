@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>VeilPay BNB — Private payment links on BNB Chain</title>
+<meta name="description" content="Share a payment link, not your wallet history. Private payment intents for BNB Chain powered by AnomaPay Pay Addresses." />
+  <script type="module" crossorigin src="./assets/index-CrJuMczq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CuZNiZN3.css">
+</head>
+<body>
+<header>
+  <div class="logo">◐ VeilPay <span>BNB</span></div>
+  <div class="badge">AnomaPay track · BNB Privacy Hackathon</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Share a payment link,<br/>not your wallet history.</h1>
+    <p>VeilPay turns an <strong>AnomaPay Pay Address</strong> into a one-tap private
+    payment request for <strong>BNB Smart Chain</strong>. The link carries the intent —
+    amount, token, memo — in the URL fragment, which never reaches a server.
+    Your EVM address never appears in it.</p>
+  </section>
+
+  <section id="pay-view" class="card hidden">
+    <h2>Payment request</h2>
+    <div id="pay-body"></div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <h2>1 · Your private identity</h2>
+      <p class="muted">Generated locally with the AnomaPay SDK
+      (<code>createUserKeyring</code>). Private keys stay in this tab's
+      session storage and are never transmitted.</p>
+      <button id="btn-identity">Create my Pay Address</button>
+      <div id="identity-out" class="hidden">
+        <label>Pay Address (public keys only — safe to share)</label>
+        <textarea id="pay-address" readonly rows="4"></textarea>
+        <div class="row">
+          <button id="btn-copy-address" class="ghost">Copy address</button>
+          <span id="fingerprint" class="mono muted"></span>
+        </div>
+        <img id="qr" alt="QR code for your Pay Address" width="180" height="180" />
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2 · Create a payment link</h2>
+      <label>Amount</label>
+      <input id="amount" type="number" min="0" step="any" value="25" />
+      <label>Token (BNB Smart Chain)</label>
+      <select id="token"><option>USDT</option><option>USDC</option><option>BNB</option></select>
+      <label>Memo (optional, travels inside the link only)</label>
+      <input id="memo" type="text" maxlength="140" placeholder="Invoice #1042 — design work" />
+      <button id="btn-link">Generate private payment link</button>
+      <div id="link-out" class="hidden">
+        <label>Share this link — the intent lives after the #</label>
+        <textarea id="pay-link" readonly rows="4"></textarea>
+        <div class="row">
+          <button id="btn-copy-link" class="ghost">Copy link</button>
+          <a id="open-link" href="#" target="_blank" rel="noopener">Open payer view ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>What stays private, what doesn't</h2>
+    <table>
+      <tr><th></th><th>Plain BSC transfer</th><th>VeilPay + AnomaPay intent</th></tr>
+      <tr><td>Receiver identity in the request</td><td>Public EVM address</td><td>Pay Address (public keys, no wallet link)</td></tr>
+      <tr><td>Amount &amp; memo in the link</td><td>—</td><td>URL fragment only, never sent to a server</td></tr>
+      <tr><td>On-chain settlement</td><td>Sender, receiver, amount all public</td>
+          <td>Shielded resource pool via AnomaPay intents: amount and parties hidden on-chain*</td></tr>
+      <tr><td>Link tampering check</td><td>—</td><td>Key fingerprint both sides can compare</td></tr>
+    </table>
+    <p class="muted">* Settlement executes through the AnomaPay proving backend
+    (mint → shielded transfer → burn) per the AnomaPay SDK docs; backend access
+    is credentialed by Heliax. This demo runs the full intent layer live —
+    keyring, Pay Address, link creation and payer-side validation — and the
+    settlement integration point is documented in the repo README. No funds
+    move in this demo and nothing here asks for a seed phrase or private key.</p>
+  </section>
+
+  <section class="card">
+    <h2>Network</h2>
+    <p class="mono" id="network-line">BNB Smart Chain · chainId 56 · AnomaPay supported network “bsc”</p>
+    <p class="muted">AnomaPay's SDK lists BSC among its supported chains; the
+    protocol-adapter / forwarder addresses are resolved from the backend
+    network configuration at settlement time, so VeilPay never hard-codes a
+    contract address a payer must trust blindly.</p>
+  </section>
+</main>
+
+<footer>
+  Built for the BNB Privacy Hackathon (AnomaPay track) ·
+  <a href="https://github.com/qq85397059/veilpay-bnb">Source on GitHub</a> ·
+  SDK: <code>@anomaorg/anoma-app-sdk</code>
+</footer>
+
+</body>
+</html>
